@@ -1,0 +1,51 @@
+# Advanced Configuration Example
+# Multiple API endpoints with different authentication methods
+
+api_endpoints:
+  # Endpoint with Bearer token
+  - name: "sales_data"
+    url: "https://api.yourcompany.com/reports/sales.csv"
+    headers:
+      Authorization: "Bearer sk_live_abc123xyz"
+    refresh_interval: "daily"
+
+  # Endpoint with API key in header
+  - name: "inventory"
+    url: "https://api.yourcompany.com/reports/inventory.csv"
+    headers:
+      X-API-Key: "your_api_key_here"
+    refresh_interval: "hourly"
+
+  # Endpoint with Basic auth
+  - name: "customer_data"
+    url: "https://api.partner.com/customers.csv"
+    headers:
+      Authorization: "Basic dXNlcm5hbWU6cGFzc3dvcmQ="
+    refresh_interval: "daily"
+
+  # Public endpoint (no auth required)
+  - name: "market_data"
+    url: "https://data.example.com/public/market-stats.csv"
+    refresh_interval: "weekly"
+
+database:
+  path: "production_data.db"
+  keep_history: true
+
+reports:
+  output_folder: "reports"
+  formats:
+    - "csv"
+    - "html"
+    - "excel"
+  include_summary: true
+  include_charts: true
+
+logging:
+  level: "INFO"
+  log_folder: "logs"
+
+options:
+  request_timeout: 60
+  retry_on_failure: true
+  max_retries: 5

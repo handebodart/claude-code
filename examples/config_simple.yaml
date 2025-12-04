@@ -1,0 +1,17 @@
+# Simple Configuration Example
+# Just one API endpoint with basic authentication
+
+api_endpoints:
+  - name: "my_data"
+    url: "https://api.example.com/export.csv"
+    headers:
+      Authorization: "Bearer YOUR_API_KEY"
+
+database:
+  path: "data.db"
+
+reports:
+  output_folder: "reports"
+  formats:
+    - "csv"
+    - "html"

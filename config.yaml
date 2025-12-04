@@ -1,0 +1,61 @@
+# CSV API to Database Configuration
+# Edit this file with your API details - no coding required!
+
+# List your API endpoints here
+api_endpoints:
+  # Example 1: Simple API with authentication
+  - name: "sales_data"
+    url: "https://api.example.com/export/sales.csv"
+    headers:
+      Authorization: "Bearer YOUR_API_KEY_HERE"
+    # Optional: How often to refresh this data
+    refresh_interval: "daily"
+
+  # Example 2: API with multiple headers
+  - name: "customer_data"
+    url: "https://api.example.com/export/customers.csv"
+    headers:
+      Authorization: "Bearer YOUR_API_KEY_HERE"
+      Content-Type: "text/csv"
+    refresh_interval: "hourly"
+
+  # Example 3: Public API (no authentication)
+  # - name: "public_data"
+  #   url: "https://data.example.com/public.csv"
+  #   refresh_interval: "weekly"
+
+# Database configuration
+database:
+  # Path to your database file (will be created automatically)
+  path: "data.db"
+  # Keep history of imports
+  keep_history: true
+
+# Report settings
+reports:
+  # Where to save reports
+  output_folder: "reports"
+  # Report formats (csv, html, excel)
+  formats:
+    - "csv"
+    - "html"
+  # Include summary statistics
+  include_summary: true
+  # Include charts (requires matplotlib)
+  include_charts: false
+
+# Logging
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  # Where to save logs
+  log_folder: "logs"
+
+# Advanced options (optional)
+options:
+  # Timeout for API requests (seconds)
+  request_timeout: 30
+  # Retry failed requests
+  retry_on_failure: true
+  # Number of retries
+  max_retries: 3
